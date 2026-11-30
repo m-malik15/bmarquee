@@ -345,3 +345,14 @@
     .kt-accordion-panel-inner   { padding: 1rem; }
   }
 }
+
+
+// ── CMS heading sizes ────────────────────────────────────────────────────────
+// Kadence/Gutenberg headings can carry their own large sizes; keep them in
+// proportion with the page title band, especially on phones.
+app-wordpress-page .wp-content {
+  h1 { font-size: clamp(1.3rem, 1.1rem + 1vw, 1.6rem) !important; line-height: 1.25 !important; }
+  h2 { font-size: clamp(1.15rem, 1rem + 0.7vw, 1.35rem) !important; line-height: 1.3 !important; }
+  h3 { font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.2rem) !important; line-height: 1.3 !important; }
+  h4, h5, h6 { font-size: 1rem !important; }
+}

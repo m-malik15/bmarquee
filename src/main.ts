@@ -21,6 +21,11 @@ bootstrapApplication(AppComponent, {
     provideRouter([
       // ── Dedicated routes ────────────────────────────────────────────────────
       { path: '',               component: homeComponent },
+      // The WordPress front page has the slug "home" — always show it with the
+      // full home layout (slider, cards, CTA) rather than as a generic CMS page.
+      // index.html covers hosts/redirect rules that land on /index.html.
+      { path: 'home',           redirectTo: '', pathMatch: 'full' },
+      { path: 'index.html',     redirectTo: '', pathMatch: 'full' },
       { path: 'prices',         component: PricesComponent },
       { path: 'free-quote',     component: FreeQuoteComponent },
       { path: 'contact-us',     component: ContactUsComponent },
