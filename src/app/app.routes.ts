@@ -12,7 +12,7 @@ export const routes: Routes = [
   {
     path: 'prices',
     component: PricesComponent,
-    title: 'Marquee Hire Prices - Baillie\'s Marquees'
+    title: 'Marquee Hire Prices - Baillies Marquees'
   },
   // {
   //   path: ':slug',

@@ -1,68 +1,44 @@
 // footer.component.ts
-import { Component, OnInit, HostListener } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { FormsModule } from '@angular/forms';
+import { SITE, SITE_MAPS_URL, SITE_W3W_URL } from '../site-config';
 
-interface FooterMenuItem {
+interface FooterLink {
   title: string;
-  slug: string;
+  path: string;
 }
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule],
+  imports: [CommonModule, RouterModule],
   templateUrl: './footer.component.html',
   styleUrls: ['./footer.component.scss']
 })
-export class FooterComponent implements OnInit {
-  currentYear: number = new Date().getFullYear();
-  newsletterEmail: string = '';
-  showBackToTop: boolean = false;
+export class FooterComponent {
+  readonly site = SITE;
+  readonly mapsUrl = SITE_MAPS_URL;
+  readonly w3wUrl = SITE_W3W_URL;
 
-  footerMenuItems: FooterMenuItem[] = [
-    { title: 'Home', slug: 'home' },
-    { title: 'About Us', slug: 'about' },
-    { title: 'Our Services', slug: 'services' },
-    { title: 'Meet The Team', slug: 'team' },
-    { title: 'Latest Blog', slug: 'blog' },
-    { title: 'Contact Us', slug: 'contact' }
+  currentYear = new Date().getFullYear();
+  showBackToTop = false;
+
+  quickLinks: FooterLink[] = [
+    { title: 'Home',            path: '/' },
+    { title: 'Prices',          path: '/prices' },
+    { title: 'Gallery',         path: '/gallery' },
+    { title: 'Service Areas',   path: '/service-areas' },
+    { title: 'Free Quotation',  path: '/free-quote' },
+    { title: 'Contact Us',      path: '/contact-us' },
   ];
 
-  ngOnInit(): void {
-    // Component initialization
-  }
-
-  @HostListener('window:scroll', [])
+  @HostListener('window:scroll')
   onWindowScroll(): void {
-    // Show back to top button when scrolled down 300px
-    this.showBackToTop = window.pageYOffset > 300;
+    this.showBackToTop = window.scrollY > 400;
   }
 
   scrollToTop(): void {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  }
-
-  onNewsletterSubmit(): void {
-    if (this.newsletterEmail && this.isValidEmail(this.newsletterEmail)) {
-
-      // Add your newsletter subscription logic here
-      // Example: this.newsletterService.subscribe(this.newsletterEmail).subscribe(...)
-
-      // Show success message (you can replace this with a proper notification service)
-      alert('Thank you for subscribing to our newsletter!');
-      this.newsletterEmail = '';
-    } else {
-      alert('Please enter a valid email address.');
-    }
-  }
-
-  private isValidEmail(email: string): boolean {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 }

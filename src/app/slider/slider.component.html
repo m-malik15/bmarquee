@@ -1,9 +1,10 @@
-<div class="slider" *ngIf="images.length > 0">
+<div class="slider" *ngIf="images.length > 0"
+     (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
   <div class="slides" [style.transform]="'translateX(-' + (currentIndex * 100) + '%)'">
     <div
       class="slide"
       [class.slide--contain]="fitMode === 'contain'"
-      *ngFor="let image of images"
+      *ngFor="let image of images; let i = index"
     >
 
       <!-- Blurred backdrop: only rendered in contain mode to fill empty space -->
@@ -18,9 +19,13 @@
       <!-- Main image -->
       <img
         class="slide-img"
-        [src]="getImageSrc(image)"
+        [src]="getFallbackSrc(image)"
+        [attr.srcset]="getSrcset(image)"
+        sizes="100vw"
         [alt]="image.alt_text || image.title"
-        loading="lazy"
+        [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+        [attr.fetchpriority]="i === 0 ? 'high' : null"
+        decoding="async"
       />
 
       <!-- Text Overlay -->

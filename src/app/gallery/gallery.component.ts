@@ -126,7 +126,7 @@ export class GalleryComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    this.titleService.setTitle("Marquee Gallery | Baillie's Marquees");
+    this.titleService.setTitle("Marquee Gallery | Baillies Marquees");
     this.meta.updateTag({
       name: 'description',
       content: 'Browse our marquee gallery — clearspan, stretch tents, pagodas, starshades, gazebos, cinema marquees and interior styling.'

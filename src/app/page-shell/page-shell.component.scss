@@ -14,7 +14,7 @@
   padding: 2rem $content-padding 4rem;
 
   @include respond-below($bp-md) {
-    padding: 1.5rem $content-padding-mobile 3rem;
+    padding: 1rem 0.75rem 3rem;
   }
 }
 
@@ -24,12 +24,14 @@
   margin: 0 auto;
 }
 
-// ── Header — above the card, lavender bottom rule, then a gap ─────────────────
+// ── Header — navy title band with canopy-blue rule, then a gap ──────────────
 .bm-page__header {
-  background-color: white;
-  padding: 1.5rem;
-  border-radius: 1.5rem;
-  border-bottom: 3px solid $secondary;
+  position: relative;
+  overflow: hidden;
+  background-color: $navy;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 3vw, 2rem);
+  border-radius: $radius-xl;
+  border-bottom: 4px solid $primary;
   margin-bottom: 2rem;               // ← gap between rule and the card below
 
   @include respond-below($bp-md) {
@@ -38,30 +40,51 @@
   }
 }
 
-.bm-page__header h1 {
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: $primary;
-  margin: 0 0 0.5rem;
-  letter-spacing: -0.3px;
-  line-height: 1.2;
+// Faint canopy peaks on the right of the title band
+.bm-page__header::after {
+  content: '';
+  position: absolute;
+  right: -2%;
+  bottom: 0;
+  width: min(420px, 55%);
+  height: 70%;
+  background:
+    linear-gradient(150deg, transparent 49.5%, rgba($primary, 0.35) 50%) left bottom / 50% 100% no-repeat,
+    linear-gradient(210deg, transparent 49.5%, rgba($primary, 0.35) 50%) right bottom / 50% 100% no-repeat;
+  opacity: 0.6;
+  pointer-events: none;
+}
 
-  @include respond-below($bp-md) { font-size: 1.75rem; }
+.bm-page__header h1 {
+  position: relative;
+  z-index: 1;
+  font-family: $font-heading;
+  font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.85rem);
+  font-weight: 700;
+  color: $bg-white;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
 .bm-page__intro {
-  font-size: 1rem;
-  color: $text-light;
+  position: relative;
+  z-index: 1;
+  max-width: 70ch;
+  font-size: 0.95rem;
+  color: rgba($bg-white, 0.78);
   margin: 0;
   line-height: 1.6;
 
   @include respond-below($bp-md) { font-size: 0.95rem; }
 
-  a {
-    color: $primary;
+  ::ng-deep a {
+    color: $bg-white;
     font-weight: 600;
     text-decoration: underline;
-    &:hover { color: $primary-dark; }
+    text-decoration-color: $primary-light;
+    text-underline-offset: 3px;
+    &:hover { color: $silver-light; }
   }
 }
 
@@ -74,8 +97,7 @@
   overflow: hidden;
 
   @include respond-below($bp-md) {
-    border-radius: 0;
-    box-shadow: none;
-    padding: 1.5rem 1.25rem;
+    border-radius: $radius-lg;
+    padding: 1.5rem 1.1rem;
   }
 }

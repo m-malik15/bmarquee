@@ -1,16 +1,20 @@
+@use '../style/bailles-base.scss' as *;
+
 .slider {
   position: relative;
   width: 100%;
-  height: calc(100vh - 140px);
-  min-height: 500px;
-  max-height: 800px;
+  // Fluid hero: tall on desktop, sensible on phones (svh avoids mobile URL-bar jump)
+  height: clamp(320px, 62vh, 780px);
+  height: clamp(320px, 62svh, 780px);
   overflow: hidden;
-  background: #000;
+  background: $navy;
+  touch-action: pan-y;
 }
 
 .slides {
   display: flex;
   height: 100%;
+  will-change: transform;
   transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -26,10 +30,12 @@
   .slide-img {
     width: 100%;
     height: 100%;
+    max-width: none;          // global img { max-width:100% } must not shrink the hero
     object-fit: cover;
     display: block;
     position: relative;
     z-index: 1;
+    backface-visibility: hidden;   // keeps the image crisp while the track is transformed
   }
 
   // ── Contain mode ─────────────────────────────────────────────────────────
@@ -65,13 +71,15 @@
     }
   }
 
-  // Dark overlay for better text contrast (both modes)
+  // Navy gradient for text contrast (both modes)
   &::after {
     content: '';
     position: absolute;
     inset: 0;
     pointer-events: none;
     z-index: 2;
+    // Only darken the bottom band behind the caption — the photo itself stays at full contrast
+    background: linear-gradient(180deg, transparent 0%, transparent 55%, rgba($navy, 0.35) 80%, rgba($navy, 0.6) 100%);
   }
 }
 
@@ -79,23 +87,24 @@
 
 .slide-content {
   position: absolute;
-  top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  bottom: clamp(3.5rem, 10vh, 6rem);
+  transform: translateX(-50%);
   text-align: center;
   color: white !important;
   z-index: 5;
   width: 90%;
   max-width: 800px;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
 
 .slide-title {
-  font-size: 3.5rem;
+  font-family: $font-heading;
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem);
   font-weight: 700;
   margin: 0 0 1rem;
-  line-height: 1.2;
-  letter-spacing: 1px;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
   text-transform: capitalize;
 }
 
@@ -122,7 +131,7 @@
 
   &:hover {
     background: white;
-    color: #2c3e50;
+    color: $navy;
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
   }
@@ -134,12 +143,12 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(0, 0, 0, 0.5);
-  border: none;
+  background: rgba($navy, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   color: white;
-  width: 60px;
-  height: 60px;
-  border-radius: 4px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -154,8 +163,8 @@
   }
 
   &:hover {
-    background: rgba(0, 0, 0, 0.8);
-    transform: translateY(-50%) scale(1.1);
+    background: $primary;
+    transform: translateY(-50%) scale(1.06);
   }
 
   &.prev { left: 20px; }
@@ -183,7 +192,8 @@
 
     &.active {
       background: white;
-      transform: scale(1.2);
+      width: 28px;
+      border-radius: 6px;
     }
 
     &:hover {
@@ -195,17 +205,10 @@
 // ── Responsive ───────────────────────────────────────────────────────────────
 
 @media (max-width: 1200px) {
-  .slide-title    { font-size: 3rem; }
   .slide-subtitle { font-size: 1.1rem; }
 }
 
 @media (max-width: 992px) {
-  .slider {
-    height: calc(100vh - 120px);
-    min-height: 450px;
-  }
-
-  .slide-title    { font-size: 2.5rem; }
   .slide-subtitle { font-size: 1rem; }
 
   .arrow {
@@ -216,12 +219,6 @@
 }
 
 @media (max-width: 768px) {
-  .slider {
-    height: calc(100vh - 100px);
-    min-height: 400px;
-  }
-
-  .slide-title    { font-size: 2rem; }
   .slide-subtitle { font-size: 0.9rem; letter-spacing: 1px; }
 
   .slide-cta {
@@ -245,9 +242,8 @@
 }
 
 @media (max-width: 576px) {
-  .slider { min-height: 350px; }
+  .arrow { display: none; }
 
-  .slide-title    { font-size: 1.75rem; }
   .slide-subtitle { font-size: 0.85rem; margin-bottom: 1.5rem; }
 
   .slide-cta {

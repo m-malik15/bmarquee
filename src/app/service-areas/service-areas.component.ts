@@ -44,10 +44,10 @@ export class ServiceAreasComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.titleService.setTitle("Service Areas | Baillie's Marquees");
+    this.titleService.setTitle("Service Areas | Baillies Marquees");
     this.meta.updateTag({
       name: 'description',
-      content: "Baillie's Marquees covers central Scotland including Glasgow, Edinburgh, Fife, Ayrshire and more. Check our service areas for marquee hire."
+      content: "Baillies Marquees covers central Scotland including Glasgow, Edinburgh, Fife, Ayrshire and more. Check our service areas for marquee hire."
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }

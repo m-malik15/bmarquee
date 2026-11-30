@@ -1,40 +1,51 @@
-// _baillies-base.scss  —  src/styles/_baillies-base.scss
+// bailles-base.scss  —  src/app/style/bailles-base.scss
 // Single source of truth for all design tokens, mixins, and shared placeholders.
-// Import in every component: @use 'src/styles/baillies-base' as *;
+// Import in every component: @use '../style/bailles-base.scss' as *;
 // =============================================================================
 
 // ── 1. DESIGN TOKENS ─────────────────────────────────────────────────────────
+// Palette taken from the 2027 Baillies Marquees logo:
+//   navy (wordmark) · logo blue (canopy) · deep blue (canopy shade) ·
+//   silver (canopy panels) · charcoal ("MARQUEES")
 
-$primary:          #274f86;
-$primary-dark:     #1c3a61;
-$primary-light:    #3a6ba8;
-$secondary:        #c2bee0;
-$accent:           #f76a0c;
+$navy:             #0b1b2b;   // "BAILLIES" wordmark
+$navy-light:       #13283d;
+$primary:          #0a5596;   // canopy blue — buttons, links, accents
+$primary-dark:     #01345d;   // canopy shade — hover / pressed
+$primary-light:    #2f78b8;
+$secondary:        #b9bec4;   // canopy silver — rules, borders, tints
+$silver-light:     #e6e9ed;
+$charcoal:         #4d5357;   // "MARQUEES"
+$accent:           #2f78b8;
+
 $emergency:        #c0392b;
 $emergency-bg:     #fdf0ee;
 $emergency-border: #f5c6c0;
 
-$text-dark:        #333333;
-$text-medium:      #555555;
-$text-light:       #666666;
-$text-muted:       #999999;
+$text-dark:        $navy;
+$text-medium:      #3d4449;
+$text-light:       #5c6369;
+$text-muted:       #8a9096;
 
-$bg-page:          #f0efee;   // ← single page background, every page
+$bg-page:          #f3f5f7;   // ← single page background, every page
 $bg-white:         #ffffff;
-
-$border-color:     #e0e0e0;
-$border-focus:     #2b6cb0;
-
-$error-color:      #dc3545;
-$success-color:    #28a745;
+$border-color:     #dde1e6;
+$border-focus:     $primary;
+$error-color:      #c53030;
+$success-color:    #2f855a;
 $warning-bg:       #fff9e6;
 $warning-border:   #f39c12;
+
+// Typography — geometric bold headings echo the logo wordmark
+$font-heading:     'Montserrat', 'Segoe UI', Roboto, Arial, sans-serif;
+$font-body:        'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+$tracking-label:   0.22em;    // spaced capitals, like "M A R Q U E E S"
 
 $shadow-xs:        0 1px 3px rgba(0, 0, 0, 0.08);
 $shadow-sm:        0 2px 8px rgba(0, 0, 0, 0.10);
 $shadow-md:        0 4px 16px rgba(0, 0, 0, 0.12);
 $shadow-hover:     0 4px 12px rgba(0, 0, 0, 0.15);
-$shadow-primary:   0 4px 12px rgba($primary, 0.25);
+$shadow-primary:   0 4px 14px rgba($primary, 0.28);
 
 $radius-sm:        4px;
 $radius-md:        6px;
@@ -67,17 +78,19 @@ $bp-xl:  1024px;
 // ── 3. TYPOGRAPHY PLACEHOLDERS ────────────────────────────────────────────────
 
 %section-title {
-  font-size: 1.5rem;
+  font-family: $font-heading;
+  font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
   font-weight: 700;
-  color: $primary;
+  color: $navy;
   margin: 0 0 1rem;
   letter-spacing: -0.3px;
 }
 
 %card-title {
-  font-size: 1.1rem;
+  font-family: $font-heading;
+  font-size: 1.05rem;
   font-weight: 700;
-  color: $primary;
+  color: $navy;
   margin: 0;
   letter-spacing: -0.3px;
 }
@@ -101,7 +114,27 @@ $bp-xl:  1024px;
   font-weight: 600;
   color: $text-light;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.12em;
+}
+
+// Eyebrow label — spaced capitals with a blue rule, mirrors the logo tagline
+%eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: $font-heading;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: $tracking-label;
+  text-transform: uppercase;
+  color: $primary;
+
+  &::before {
+    content: '';
+    width: 28px;
+    height: 2px;
+    background: currentColor;
+  }
 }
 
 // ── 4. BUTTON BASE ────────────────────────────────────────────────────────────
@@ -114,9 +147,10 @@ $bp-xl:  1024px;
   padding: 0.75rem 1.5rem;
   border: none;
   border-radius: $radius-md;
+  min-height: 44px;              // comfortable touch target
   font-size: 0.9375rem;
-  font-weight: 600;
-  font-family: inherit;
+  font-weight: 700;
+  font-family: $font-heading;
   cursor: pointer;
   transition: $transition-base;
   text-decoration: none;
@@ -129,10 +163,10 @@ $bp-xl:  1024px;
   @extend %btn-base;
 
   &.btn-primary {
-    background: linear-gradient(135deg, $primary, $primary-dark);
+    background: $primary;
     color: $bg-white;
     box-shadow: $shadow-primary;
-    &:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba($primary, 0.35); color: $bg-white; }
+    &:hover { background: $primary-dark; transform: translateY(-2px); box-shadow: 0 6px 16px rgba($primary, 0.35); color: $bg-white; }
     &:active { transform: translateY(0); }
   }
 
@@ -172,7 +206,7 @@ $bp-xl:  1024px;
   align-items: center;
   gap: 0.75rem;
   padding: 1rem 1.25rem;
-  border-bottom: 3px solid $secondary;
+  border-bottom: 3px solid $primary;
   background: $bg-white;
 }
 
@@ -185,7 +219,7 @@ $bp-xl:  1024px;
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background: lighten($secondary, 12%);
+  background: rgba($primary, 0.1);
   color: $primary;
   display: flex;
   align-items: center;
@@ -201,8 +235,8 @@ $bp-xl:  1024px;
   align-items: flex-start;
   gap: 1rem;
   padding: 1.125rem 1.375rem;
-  background: lighten($secondary, 12%);
-  border: 1px solid lighten($secondary, 4%);
+  background: rgba($primary, 0.06);
+  border: 1px solid rgba($primary, 0.18);
   border-left: 4px solid $primary;
   border-radius: $radius-lg;
   p { margin: 0; font-size: 0.9375rem; color: $text-dark; line-height: 1.6; }
@@ -223,13 +257,13 @@ $bp-xl:  1024px;
 // ── 7. CTA BANNER ─────────────────────────────────────────────────────────────
 
 %cta-banner {
-  background: $primary;
+  background: $navy;
   padding: 2.5rem 2rem;
   border-radius: $radius-lg;
   text-align: center;
   box-shadow: $shadow-sm;
   color: $bg-white;
-  h2           { font-size: 1.75rem; font-weight: 700; color: $bg-white !important; margin-bottom: 0.75rem; }
+  h2           { font-family: $font-heading; font-size: 1.5rem; font-weight: 700; color: $bg-white !important; margin-bottom: 0.75rem; }
   > p          { font-size: 1rem; margin-bottom: 1.75rem; opacity: 0.92; }
   .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
   @include respond-below($bp-md) { padding: 2rem 1.5rem; h2 { font-size: 1.5rem; } }

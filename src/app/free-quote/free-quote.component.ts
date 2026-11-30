@@ -253,12 +253,12 @@ export class FreeQuoteComponent implements OnInit, OnDestroy {
   }
 
   private setMetaTags() {
-    this.titleService.setTitle('Free Quotation - Baillie\'s Marquees');
+    this.titleService.setTitle('Free Quotation - Baillies Marquees');
     this.meta.updateTag({
       name: 'description',
       content: 'Get a free quote for your marquee hire. Professional event planning assistance with detailed pricing.'
     });
-    this.meta.updateTag({ property: 'og:title', content: 'Free Quotation - Baillie\'s Marquees' });
+    this.meta.updateTag({ property: 'og:title', content: 'Free Quotation - Baillies Marquees' });
     this.meta.updateTag({
       property: 'og:description',
       content: 'Get a free quote for your marquee hire. Professional event planning assistance with detailed pricing.'

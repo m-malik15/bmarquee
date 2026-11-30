@@ -6,7 +6,7 @@
 // Two-column grid
 .cu-layout {
   display: grid;
-  grid-template-columns: 360px 1fr;
+  grid-template-columns: minmax(300px, 380px) 1fr;
   gap: 2.5rem;
   align-items: start;
 
@@ -88,20 +88,28 @@
   color: $primary;
   text-decoration: none;
   padding: 0.75rem 1rem;
-  background: lighten($secondary, 13%);
-  border: 1.5px solid lighten($secondary, 5%);
+  background: rgba($primary, 0.06);
+  border: 1.5px solid rgba($primary, 0.2);
   border-radius: $radius-md;
   transition: $transition-base;
+  word-break: break-all;
 
-  &:hover { background: lighten($secondary, 9%); border-color: $secondary; color: $primary-dark; }
+  &:hover { background: rgba($primary, 0.1); border-color: $primary; color: $primary-dark; }
 }
 
-// Office hours text
-.office-hours { margin: 0; font-size: 0.9375rem; color: $text-dark; font-weight: 500; }
+// Office hours list
+.hours-list {
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+  li { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9375rem; color: $text-medium; }
+  strong { color: $navy; }
+}
 
 // Quote CTA box (dark blue)
 .quote-cta {
-  background: $primary;
+  background: $navy;
+  border-top: 4px solid $primary;
   border-radius: $radius-xl;
   padding: 1.75rem;
   box-shadow: $shadow-primary;
@@ -117,7 +125,7 @@
     color: $primary;
     width: 100%;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    &:hover { background: lighten($secondary, 10%); transform: translateY(-2px); }
+    &:hover { background: $silver-light; color: $navy; transform: translateY(-2px); }
   }
 }
 
@@ -141,4 +149,55 @@
     @include respond-below($bp-lg) { height: 380px; }
     @include respond-below($bp-sm) { height: 280px; }
   }
+}
+
+// Location column (map + find-us card)
+.location-column { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+
+.find-us {
+  @extend %card;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+
+  @include respond-below($bp-md) { grid-template-columns: 1fr; }
+
+  > div { padding: 1.35rem 1.5rem; }
+
+  &__w3w {
+    border-left: 1px solid $border-color;
+    background: rgba($primary, 0.03);
+    @include respond-below($bp-md) { border-left: 0; border-top: 1px solid $border-color; }
+
+    p { margin-top: 0.75rem; font-size: 0.875rem; color: $text-light; line-height: 1.55; }
+  }
+
+  &__eyebrow { @extend %eyebrow; display: flex; margin-bottom: 0.75rem; }
+
+  address {
+    font-style: normal;
+    line-height: 1.7;
+    color: $text-medium;
+    margin-bottom: 1rem;
+    strong { color: $navy; }
+  }
+}
+
+.w3w-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  max-width: 100%;
+  padding: 0.6rem 1rem;
+  border-radius: $radius-md;
+  background: $navy;
+  color: $bg-white;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+  word-break: break-all;
+  transition: $transition-base;
+
+  &__slashes { color: #e11f26; font-weight: 800; }
+  &:hover { background: $primary-dark; color: $bg-white; }
 }

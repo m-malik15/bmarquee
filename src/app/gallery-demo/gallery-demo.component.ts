@@ -274,7 +274,7 @@ export class GalleryDemoComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    this.titleService.setTitle("Marquee Gallery (Demo) | Baillie's Marquees");
+    this.titleService.setTitle("Marquee Gallery (Demo) | Baillies Marquees");
     this.meta.updateTag({
       name: 'robots', content: 'noindex'   // keep demo out of search engines
     });

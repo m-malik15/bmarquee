@@ -264,7 +264,7 @@ export class PricesComponent implements OnInit, OnDestroy {
   }
 
   private setMetaTags(metaTags: any) {
-    this.titleService.setTitle(metaTags.title || 'Marquee Hire Prices - Baillie\'s Marquees');
+    this.titleService.setTitle(metaTags.title || 'Marquee Hire Prices - Baillies Marquees');
     this.meta.updateTag({ name: 'description', content: metaTags.description || 'View our competitive marquee hire prices.' });
     this.meta.updateTag({ property: 'og:title', content: metaTags.title });
     this.meta.updateTag({ property: 'og:description', content: metaTags.description });

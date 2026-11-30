@@ -96,6 +96,8 @@ export interface MediaItem {
     large?: { source_url: string; width: number; height: number };
     full?: { source_url: string; width: number; height: number };
   };
+  /** Every rendition WordPress generated (thumbnail … 2048x2048 + original), sorted by width — used for srcset */
+  renditions?: { source_url: string; width: number; height: number }[];
 }
 
 export interface MediaResponse {
@@ -530,8 +532,30 @@ getMediaByIds(ids: number[]): Observable<MediaItem[]> {
           width: item.media_details?.width || 0,
           height: item.media_details?.height || 0
         }
-      }
+      },
+      renditions: this.collectRenditions(item)
     };
+  }
+
+  /**
+   * All image sizes WordPress created for an upload (incl. medium_large, 1536x1536,
+   * 2048x2048 and any theme sizes) plus the original, de-duplicated and sorted by width.
+   */
+  private collectRenditions(item: MediaResponse): { source_url: string; width: number; height: number }[] {
+    const list: { source_url: string; width: number; height: number }[] = [];
+    const sizes = item.media_details?.sizes || {};
+    for (const key of Object.keys(sizes)) {
+      const sz = sizes[key];
+      if (sz?.source_url && sz?.width) {
+        list.push({ source_url: sz.source_url, width: sz.width, height: sz.height });
+      }
+    }
+    if (item.media_details?.width) {
+      list.push({ source_url: item.source_url, width: item.media_details.width, height: item.media_details.height });
+    }
+    const byWidth = new Map<number, { source_url: string; width: number; height: number }>();
+    list.forEach(r => byWidth.set(r.width, r));
+    return [...byWidth.values()].sort((a, b) => a.width - b.width);
   }
 
   // ============================================

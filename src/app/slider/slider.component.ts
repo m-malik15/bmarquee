@@ -28,6 +28,20 @@ export class SliderComponent implements OnInit, OnDestroy {
 
   currentIndex = 0;
   private intervalId: any;
+  private touchStartX: number | null = null;
+
+  // ── Touch swipe (arrows are hidden on small phones) ─────────────────────
+  onTouchStart(e: TouchEvent) {
+    this.touchStartX = e.touches[0]?.clientX ?? null;
+  }
+
+  onTouchEnd(e: TouchEvent) {
+    if (this.touchStartX === null || this.images.length < 2) return;
+    const dx = (e.changedTouches[0]?.clientX ?? this.touchStartX) - this.touchStartX;
+    this.touchStartX = null;
+    if (Math.abs(dx) < 40) return;
+    dx < 0 ? this.next() : this.prev();
+  }
 
   ngOnInit() {
     if (this.autoplay && this.images.length > 1) {
@@ -45,6 +59,24 @@ export class SliderComponent implements OnInit, OnDestroy {
 
   getImageSrc(image: MediaItem): string {
     return this.useSize === 'full' ? image.source_url : this.getSizedImage(image);
+  }
+
+  /**
+   * Responsive srcset built from every WordPress rendition (≥ 640px wide).
+   * The browser then picks the right file for the screen width and pixel density —
+   * e.g. 2048px on a 1920px desktop, 1536px on a laptop, 768–1024px on phones —
+   * instead of stretching the 1024px "large" size across a full-width hero.
+   */
+  getSrcset(image: MediaItem): string | null {
+    const r = (image.renditions || []).filter(x => x.width >= 640);
+    if (!r.length) return null;
+    return r.map(x => `${x.source_url.replace(/ /g, '%20').replace(/,/g, '%2C')} ${x.width}w`).join(', ');
+  }
+
+  /** Best single fallback for browsers without srcset: the largest rendition ≤ 2048px, else the original */
+  getFallbackSrc(image: MediaItem): string {
+    const r = (image.renditions || []).filter(x => x.width <= 2048);
+    return r.length ? r[r.length - 1].source_url : image.source_url;
   }
 
   next() {

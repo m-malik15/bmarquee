@@ -6,6 +6,10 @@ import { Router, NavigationEnd, RouterLink } from '@angular/router';
 import { Subject, takeUntil, filter } from 'rxjs';
 import { ContactPanelComponent } from '../contact-panel/contact-panel.component';
 import { WordPressMenuItem, WordPressService2 } from '../services/wordpress.service.service';
+import { SITE, SITE_MAPS_URL, SITE_W3W_URL } from '../site-config';
+
+/** Below this width the desktop nav collapses into the slide-out drawer (keep in sync with header.component.scss) */
+const MOBILE_NAV_BREAKPOINT = 1240;
 
 
 
@@ -18,7 +22,13 @@ import { WordPressMenuItem, WordPressService2 } from '../services/wordpress.serv
   styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent implements OnInit, OnDestroy {
+  readonly site = SITE;
+  readonly mapsUrl = SITE_MAPS_URL;
+  readonly w3wUrl = SITE_W3W_URL;
+
   menuItems: WordPressMenuItem[] = [];
+  /** Drawer sub-menus currently expanded (by menu item ID) */
+  private expanded = new Set<number>();
   isMenuOpen = false;
   isScrolled = false;
   isContactPanelOpen = false;
@@ -62,9 +72,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
   handleNavClick(event: Event, item: WordPressMenuItem) {
     event.preventDefault();
 
-    // For mobile: toggle dropdown if it has children
-    if (item.children && item.children.length > 0 && window.innerWidth <= 991) {
-      this.toggleDropdown(item, event);
+    // In the drawer, parent items expand/collapse their children instead of navigating
+    if (item.children && item.children.length > 0 && this.isMobileNav()) {
+      this.toggleDropdown(item);
+    } else if (item.children && item.children.length > 0 && !item.slug) {
+      return; // desktop parent with no page of its own — hover shows the dropdown
     } else {
       // Close menu on navigation
       this.closeMenu();
@@ -96,7 +108,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (items: WordPressMenuItem[]) => {
-          this.menuItems = items;
+          // WordPress unreachable or menu empty → keep the site navigable
+          this.menuItems = items?.length ? items : this.getFallbackMenu();
 
         },
         error: (err: any) => {
@@ -174,7 +187,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
    */
   closeMenu() {
     this.isMenuOpen = false;
-    document.body.style.overflow = '';
+    this.expanded.clear();
+    if (!this.isContactPanelOpen) {
+      document.body.style.overflow = '';
+    }
   }
 
   /**
@@ -216,25 +232,26 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Handle dropdown toggle on mobile (click to open/close)
+   * Expand / collapse a sub-menu in the mobile drawer
    */
-  toggleDropdown(item: WordPressMenuItem, event: Event) {
-    if (window.innerWidth <= 991) {
-      event.preventDefault();
-      const navItem = (event.target as HTMLElement).closest('.nav-item');
-      navItem?.classList.toggle('active');
-    }
+  toggleDropdown(item: WordPressMenuItem) {
+    this.expanded.has(item.ID) ? this.expanded.delete(item.ID) : this.expanded.add(item.ID);
+  }
+
+  isExpanded(item: WordPressMenuItem): boolean {
+    return this.expanded.has(item.ID);
+  }
+
+  private isMobileNav(): boolean {
+    return window.innerWidth < MOBILE_NAV_BREAKPOINT;
   }
 
   /**
-   * Close menu when clicking outside
+   * Close the drawer if the window is widened past the mobile breakpoint
    */
-  @HostListener('document:click', ['$event'])
-  onDocumentClick(event: MouseEvent) {
-    const target = event.target as HTMLElement;
-    const header = document.querySelector('.site-header');
-
-    if (this.isMenuOpen && header && !header.contains(target)) {
+  @HostListener('window:resize')
+  onResize() {
+    if (this.isMenuOpen && !this.isMobileNav()) {
       this.closeMenu();
     }
   }
